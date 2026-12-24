@@ -1,35 +1,23 @@
 # Parseon
 
-**Turn documents into intelligence.**
+**A TypeScript-first document processing engine for RAG systems.**
 
-Parseon is a TypeScript-first, provider-independent document processing toolkit designed for Retrieval-Augmented Generation (RAG) systems.
+Parseon is a modular, framework-independent library that transforms source documents into structured, metadata-rich content suitable for retrieval-augmented generation (RAG) pipelines.
 
-## Install
+## Project goals
 
-```bash
-npm install parseon
-```
+- Support common document formats through modular loaders.
+- Preserve document structure, metadata, and source references.
+- Provide configurable text normalization and transformation.
+- Offer multiple chunking strategies.
+- Keep the core independent of embedding providers and vector databases.
+- Make extensibility, predictable errors, and testability first-class concerns.
 
-## Quick start
+## Technology
 
-```ts
-import { CharacterChunker, DocumentProcessor, PlainTextParser } from "parseon";
-
-const processor = new DocumentProcessor()
-  .registerParser(new PlainTextParser());
-
-const document = await processor.parse(
-  "Parseon turns source documents into structured content.",
-  { source: "intro.txt", mimeType: "text/plain" }
-);
-
-const chunks = new CharacterChunker({
-  chunkSize: 800,
-  overlap: 120
-}).chunk(document);
-
-console.log(chunks);
-```
+- TypeScript
+- Node.js 22+
+- ECMAScript Modules (ESM)
 
 ## Current capabilities
 
@@ -42,7 +30,7 @@ console.log(chunks);
 
 ## Development
 
-Requires Node.js 20+.
+Requires Node.js 22+.
 
 ```bash
 npm install
@@ -61,7 +49,7 @@ npm run build
 
 ## Status
 
-Early development (0.1.0). PDF/DOCX extraction, OCR, token-aware chunking, embeddings, and vector-store integrations are not implemented yet.
+Early development (0.1.0). The built-in parser currently handles strings only. PDF/DOCX extraction, OCR, token-aware chunking, embeddings, and vector-store integrations are not implemented yet.
 
 ## License
 
