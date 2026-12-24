@@ -2,9 +2,15 @@ import type { DocumentInput, DocumentMetadata, ParsedDocument } from "../types/d
 import type { DocumentParser } from "../types/processor.js";
 import { DuplicateParserError, InvalidDocumentError, NoParserFoundError } from "./errors.js";
 
+interface RegisteredParser {
+  id: string;
+  supports(input: unknown, document: DocumentInput): boolean | Promise<boolean>;
+  parse(input: unknown, document: DocumentInput): Promise<ParsedDocument>;
+}
+
 /** Coordinates parser selection and produces normalized document records. */
 export class DocumentProcessor {
-  private readonly parsers: DocumentParser<unknown>[] = [];
+  private readonly parsers: RegisteredParser[] = [];
 
   registerParser<TInput>(parser: DocumentParser<TInput>): this {
     if (!parser.id.trim()) {
@@ -13,7 +19,12 @@ export class DocumentProcessor {
     if (this.parsers.some((registered) => registered.id === parser.id)) {
       throw new DuplicateParserError(parser.id);
     }
-    this.parsers.push(parser as DocumentParser<unknown>);
+
+    this.parsers.push({
+      id: parser.id,
+      supports: (input, document) => parser.supports(input as TInput, document),
+      parse: (input, document) => parser.parse(input as TInput, document)
+    });
     return this;
   }
 
@@ -62,7 +73,7 @@ export class DocumentProcessor {
   private async findParser<TInput>(
     input: TInput,
     document: DocumentInput
-  ): Promise<DocumentParser<unknown>> {
+  ): Promise<RegisteredParser> {
     for (const parser of this.parsers) {
       if (await parser.supports(input, document)) return parser;
     }
