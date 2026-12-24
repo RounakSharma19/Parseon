@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "A TypeScript-first document processing engine for RAG systems.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=22"

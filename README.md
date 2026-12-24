@@ -2,13 +2,9 @@
 
 **A TypeScript-first document processing engine for RAG systems.**
 
-Parseon is being designed as a modular, framework-independent library that transforms source documents into structured, metadata-rich content suitable for retrieval-augmented generation (RAG) pipelines.
+Parseon is a modular, framework-independent library that transforms source documents into structured, metadata-rich content suitable for retrieval-augmented generation (RAG) pipelines.
 
-## Project status
-
-The project is in its initial foundation phase. The public API, document model, loaders, extraction pipeline, and chunking strategies will be introduced incrementally.
-
-## Goals
+## Project goals
 
 - Support common document formats through modular loaders.
 - Preserve document structure, metadata, and source references.
@@ -17,18 +13,44 @@ The project is in its initial foundation phase. The public API, document model, 
 - Keep the core independent of embedding providers and vector databases.
 - Make extensibility, predictable errors, and testability first-class concerns.
 
-## Technology direction
+## Technology
 
-- Language: TypeScript
-- Runtime: Node.js
-- Module format: ECMAScript Modules (ESM)
+- TypeScript
+- Node.js 22+
+- ECMAScript Modules (ESM)
 
-Additional tooling and minimum supported Node.js versions will be finalized as part of the foundation milestone.
+## Current capabilities
+
+- Typed document, metadata, parser, and chunk contracts.
+- Parser registration and first-match parser selection.
+- Built-in in-memory plain-text parser.
+- Configurable character-based chunking with overlap.
+- Deterministic document and chunk identifiers.
+- No runtime dependency on a specific LLM, embedding API, or vector database.
 
 ## Development
 
-Implementation has not started yet. Setup instructions will be added when the initial project configuration is committed.
+Requires Node.js 22+.
+
+```bash
+npm install
+npm run typecheck
+npm test
+npm run build
+```
+
+## Roadmap
+
+- More extraction adapters (PDF, DOCX, HTML).
+- Structure-aware and token-aware chunking.
+- Stream and batch processing.
+- OCR and layout-aware extraction.
+- Optional embedding and vector-store adapters.
+
+## Status
+
+Early development (0.1.0). The built-in parser currently handles strings only. PDF/DOCX extraction, OCR, token-aware chunking, embeddings, and vector-store integrations are not implemented yet.
 
 ## License
 
-A license has not yet been selected. Until one is added, all rights are reserved by the repository owner.
+MIT
