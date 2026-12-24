@@ -8,4 +8,15 @@ export type {
 
 export type { DocumentParser, ParseOptions } from "./types/processor.js";
 
+export { DocumentProcessor } from "./core/document-processor.js";
+export {
+  DuplicateParserError,
+  InvalidDocumentError,
+  NoParserFoundError,
+  ParseonError
+} from "./core/errors.js";
+export { CharacterChunker } from "./chunking/character-chunker.js";
+export type { CharacterChunkOptions } from "./chunking/character-chunker.js";
+export { PlainTextParser } from "./parsers/plain-text-parser.js";
+
 export const PARSEON_VERSION = "0.1.0" as const;
