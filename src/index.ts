@@ -7,8 +7,10 @@ export type {
 } from "./types/document.js";
 
 export type { DocumentParser, ParseOptions } from "./types/processor.js";
+export type { BatchDocumentInput, BatchDocumentProcessorOptions, BatchParseResult } from "./types/batch.js";
 
 export { DocumentProcessor } from "./core/document-processor.js";
+export { BatchDocumentProcessor } from "./core/batch-document-processor.js";
 export {
   DuplicateParserError,
   InvalidDocumentError,
