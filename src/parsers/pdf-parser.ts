@@ -36,15 +36,15 @@ export class PdfParser implements DocumentParser<PdfInput> {
       throw new InvalidDocumentError("PDF input must begin with a valid %PDF- signature.");
     }
 
-    let pdf;
-    try {
-      pdf = await getDocument({
-        data: new Uint8Array(bytes),
-        useSystemFonts: true,
-        isEvalSupported: false
-      }).promise;
+    const loadingTask = getDocument({
+      data: new Uint8Array(bytes),
+      useSystemFonts: true
+    });
 
+    try {
+      const pdf = await loadingTask.promise;
       const pages: string[] = [];
+
       for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
         const page = await pdf.getPage(pageNumber);
         const textContent = await page.getTextContent();
@@ -66,7 +66,7 @@ export class PdfParser implements DocumentParser<PdfInput> {
       }
 
       const metadata = await pdf.getMetadata();
-      const info = metadata.info;
+      const info = metadata.info as Record<string, unknown>;
       const title = typeof info.Title === "string" ? info.Title.trim() : "";
 
       return {
@@ -86,12 +86,8 @@ export class PdfParser implements DocumentParser<PdfInput> {
         `Unable to extract PDF text: ${error instanceof Error ? error.message : "unknown PDF error"}`
       );
     } finally {
-      // PDF.js owns worker and document resources; destroy after extraction.
-      // The loading task is created inside the try block and is cleaned up by
-      // the PDF proxy's destroy method when available.
-      if (pdf) {
-        await pdf.destroy();
-      }
+      // Destroy the loading task to release PDF.js worker and document resources.
+      await loadingTask.destroy().catch(() => undefined);
     }
   }
 }
