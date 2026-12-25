@@ -57,7 +57,10 @@ describe("BatchDocumentProcessor", () => {
 
     expect(results[0]?.success).toBe(true);
     expect(results[1]?.success).toBe(false);
-    if (!results[1]?.success) expect(results[1].error).toMatchObject({ message: "intentional failure" });
+    const failedResult = results[1];
+    if (failedResult && !failedResult.success) {
+      expect(failedResult.error).toMatchObject({ message: "intentional failure" });
+    }
     expect(results[2]?.success).toBe(true);
   });
 
