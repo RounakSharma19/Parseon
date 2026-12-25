@@ -20,5 +20,7 @@ export type { CharacterChunkOptions } from "./chunking/character-chunker.js";
 export { RecursiveCharacterChunker } from "./chunking/recursive-character-chunker.js";
 export type { RecursiveCharacterChunkOptions } from "./chunking/recursive-character-chunker.js";
 export { PlainTextParser } from "./parsers/plain-text-parser.js";
+export { PdfParser } from "./parsers/pdf-parser.js";
+export type { PdfInput } from "./parsers/pdf-parser.js";
 
 export const PARSEON_VERSION = "0.1.0" as const;
