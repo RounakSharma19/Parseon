@@ -12,7 +12,7 @@ const BLOCK_ELEMENTS = new Set([
   "h4", "h5", "h6", "header", "hr", "li", "main", "nav", "ol", "p",
   "pre", "section", "table", "tbody", "td", "tfoot", "th", "thead", "tr", "ul"
 ]);
-const IGNORED_ELEMENTS = new Set(["script", "style", "noscript", "template", "svg"]);
+const IGNORED_ELEMENTS = new Set(["head", "script", "style", "noscript", "template", "svg"]);
 const HTML_HINT = /<!doctype\s+html|<html\b|<head\b|<body\b|<(?:article|aside|blockquote|div|h[1-6]|main|nav|ol|p|section|table|ul)\b/i;
 
 interface HtmlNode {
