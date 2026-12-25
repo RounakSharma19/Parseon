@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [master, feat/pdf-parser]
+    branches: [master, feat/docx-parser]
   pull_request:
     branches: [master, feat/recursive-chunking]
 

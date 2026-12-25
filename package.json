@@ -27,7 +27,8 @@
     "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\""
   },
   "dependencies": {
-    "pdfjs-dist": "6.5.438"
+    "pdfjs-dist": "6.5.438",
+    "mammoth": "1.13.1"
   },
   "devDependencies": {
     "@types/node": "^22.15.30",
