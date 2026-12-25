@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [master, feat/docx-parser]
+    branches: [master, feat/html-parser]
   pull_request:
-    branches: [master, feat/recursive-chunking]
+    branches: [master]
 
 permissions:
   contents: read

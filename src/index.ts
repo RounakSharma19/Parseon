@@ -22,6 +22,8 @@ export type { RecursiveCharacterChunkOptions } from "./chunking/recursive-charac
 export { PlainTextParser } from "./parsers/plain-text-parser.js";
 export { PdfParser } from "./parsers/pdf-parser.js";
 export { DOCX_MIME_TYPE, DocxParser } from "./parsers/docx-parser.js";
+export { HTML_MIME_TYPE, HtmlParser } from "./parsers/html-parser.js";
+export type { HtmlInput } from "./parsers/html-parser.js";
 export type { DocxInput } from "./parsers/docx-parser.js";
 export type { PdfInput } from "./parsers/pdf-parser.js";
 
