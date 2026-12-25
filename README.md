@@ -23,6 +23,7 @@ Parseon is a modular, framework-independent library that transforms source docum
 - Built-in in-memory plain-text parser.
 - PDF text extraction powered by Mozilla PDF.js.
 - DOCX text extraction powered by Mammoth.
+- HTML text extraction powered by parse5.
 - Fixed-window character chunking with configurable overlap.
 - Recursive boundary-aware chunking that prefers paragraphs, lines, sentences, and words.
 - Deterministic document and chunk identifiers.
@@ -38,46 +39,51 @@ npm test
 npm run build
 ```
 
-## PDF extraction
-```ts
-import { DocumentProcessor, PdfParser } from "parseon";
-import { readFile } from "node:fs/promises";
-const processor = new DocumentProcessor().registerParser(new PdfParser());
-const document = await processor.parse(new Uint8Array(await readFile("./handbook.pdf")), {
-  source: "./handbook.pdf", mimeType: "application/pdf"
-});
-```
-The PDF adapter extracts selectable text in page order. Scanned/image-only PDFs require OCR. See [docs/pdf-parser.md](docs/pdf-parser.md).
+## Parser examples
 
-## DOCX extraction
 ```ts
-import { DocumentProcessor, DocxParser } from "parseon";
+import { DocumentProcessor, HtmlParser, PdfParser, DocxParser } from "parseon";
 import { readFile } from "node:fs/promises";
-const processor = new DocumentProcessor().registerParser(new DocxParser());
-const document = await processor.parse(new Uint8Array(await readFile("./handbook.docx")), {
+
+const processor = new DocumentProcessor()
+  .registerParser(new HtmlParser())
+  .registerParser(new PdfParser())
+  .registerParser(new DocxParser());
+
+const htmlDocument = await processor.parse("<h1>Guide</h1><p>HTML content</p>", {
+  source: "guide.html",
+  mimeType: "text/html"
+});
+const pdfDocument = await processor.parse(new Uint8Array(await readFile("./handbook.pdf")), {
+  source: "./handbook.pdf",
+  mimeType: "application/pdf"
+});
+const docxDocument = await processor.parse(new Uint8Array(await readFile("./handbook.docx")), {
   source: "./handbook.docx",
   mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 });
 ```
-See [docs/docx-parser.md](docs/docx-parser.md) for input types and extraction limitations.
+
+See [docs/html-parser.md](docs/html-parser.md), [docs/pdf-parser.md](docs/pdf-parser.md), and [docs/docx-parser.md](docs/docx-parser.md) for extraction behavior and limitations.
 
 ## Chunking example
+
 ```ts
 import { RecursiveCharacterChunker } from "parseon";
 const chunker = new RecursiveCharacterChunker({ chunkSize: 1000, overlap: 150 });
-const chunks = chunker.chunk(document);
+const chunks = chunker.chunk(htmlDocument);
 ```
+
 Chunk sizes are measured in JavaScript UTF-16 code units, not model tokens. See [docs/chunking.md](docs/chunking.md).
 
 ## Roadmap
-- HTML extraction adapter.
 - OCR and layout-aware PDF extraction.
 - Token-aware chunking and structure-preserving extraction.
 - Stream and batch processing.
 - Optional embedding and vector-store adapters.
 
 ## Status
-Early development (0.1.0). PDF extraction currently handles selectable text only. DOCX extraction returns semantic text and does not preserve visual layout. OCR, HTML extraction, token-aware chunking, embeddings, and vector-store integrations are not implemented yet.
+Early development (0.1.0). PDF extraction currently handles selectable text only. DOCX extraction returns semantic text and does not preserve visual layout. HTML extraction does not execute scripts, render CSS, or fetch external resources. OCR, token-aware chunking, embeddings, and vector-store integrations are not implemented yet.
 
 ## License
 MIT
