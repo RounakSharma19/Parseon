@@ -16,7 +16,7 @@ Parseon is a modular, framework-independent library that transforms source docum
 ## Technology
 
 - TypeScript
-- Node.js 22+
+- Node.js 22.13+
 - ECMAScript Modules (ESM)
 
 ## Current capabilities
@@ -24,14 +24,15 @@ Parseon is a modular, framework-independent library that transforms source docum
 - Typed document, metadata, parser, and chunk contracts.
 - Parser registration and first-match parser selection.
 - Built-in in-memory plain-text parser.
+- PDF text extraction powered by Mozilla PDF.js.
 - Fixed-window character chunking with configurable overlap.
 - Recursive boundary-aware chunking that prefers paragraphs, lines, sentences, and words.
 - Deterministic document and chunk identifiers.
-- No runtime dependency on a specific LLM, embedding API, or vector database.
+- No dependency on a specific LLM, embedding API, or vector database.
 
 ## Development
 
-Requires Node.js 22+.
+Requires Node.js 22.13+.
 
 ```bash
 npm install
@@ -39,6 +40,21 @@ npm run typecheck
 npm test
 npm run build
 ```
+
+## PDF extraction
+
+```ts
+import { DocumentProcessor, PdfParser } from "parseon";
+import { readFile } from "node:fs/promises";
+
+const processor = new DocumentProcessor().registerParser(new PdfParser());
+const document = await processor.parse(
+  new Uint8Array(await readFile("./handbook.pdf")),
+  { source: "./handbook.pdf", mimeType: "application/pdf" }
+);
+```
+
+The PDF adapter extracts selectable text in page order. Scanned/image-only PDFs require OCR, which is not included yet. See [docs/pdf-parser.md](docs/pdf-parser.md).
 
 ## Chunking example
 
@@ -50,22 +66,22 @@ const chunker = new RecursiveCharacterChunker({
   overlap: 150
 });
 
-const chunks = chunker.chunk(parsedDocument);
+const chunks = chunker.chunk(document);
 ```
 
 Chunk sizes are measured in JavaScript UTF-16 code units, not model tokens. See [docs/chunking.md](docs/chunking.md) for details.
 
 ## Roadmap
 
-- More extraction adapters (PDF, DOCX, HTML).
+- DOCX and HTML extraction adapters.
+- OCR and layout-aware PDF extraction.
 - Token-aware chunking and structure-preserving extraction.
 - Stream and batch processing.
-- OCR and layout-aware extraction.
 - Optional embedding and vector-store adapters.
 
 ## Status
 
-Early development (0.1.0). The built-in parser currently handles strings only. PDF/DOCX extraction, OCR, token-aware chunking, embeddings, and vector-store integrations are not implemented yet.
+Early development (0.1.0). PDF extraction currently handles selectable text only. OCR, DOCX/HTML extraction, token-aware chunking, embeddings, and vector-store integrations are not implemented yet.
 
 ## License
 
