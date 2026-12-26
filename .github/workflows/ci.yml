@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [master, feat/html-parser]
+    branches: [master, feat/html-parser, feat/stream-processing]
   pull_request:
-    branches: [master]
+    branches: [master, feat/batch-processing-base]
 
 permissions:
   contents: read
