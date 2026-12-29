@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [master, feat/html-parser, feat/stream-processing]
+    branches: [master, feat/html-parser, feat/stream-processing, feat/token-aware-chunking]
   pull_request:
     branches: [master, feat/batch-processing-base]
 
