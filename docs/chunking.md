@@ -1,6 +1,28 @@
 # Chunking
 
-Parseon currently includes two chunking strategies.
+Parseon provides character-based and tokenizer-aware chunking strategies.
+
+## TokenAwareChunker
+
+Use a tokenizer compatible with the target model to enforce a token budget. Parseon defines a small `TokenCounter` interface and does not bundle a model-specific tokenizer, keeping the core independent of embedding and LLM vendors.
+
+```ts
+import { TokenAwareChunker } from "parseon";
+import type { TokenCounter } from "parseon";
+
+const tokenizer: TokenCounter = {
+  countTokens(text) {
+    return modelTokenizer.encode(text).length;
+  }
+};
+
+const chunker = new TokenAwareChunker({ tokenizer, maxTokens: 500, overlapTokens: 50 });
+const chunks = chunker.chunk(parsedDocument);
+```
+
+The counter must return a non-negative integer. The configured limit is checked against the exact text slice emitted for each chunk. A tokenizer is required: character counts or whitespace estimates are not a safe substitute for a model-specific token count.
+
+The chunker prefers paragraph, line, sentence, and word boundaries while respecting the token budget. If no suitable boundary is available, it uses a hard split. It avoids splitting UTF-16 surrogate pairs. Chunk metadata includes the strategy, measured token count, configured maximum, and overlap target.
 
 ## CharacterChunker
 
@@ -16,17 +38,4 @@ Parseon currently includes two chunking strategies.
 4. Word boundaries (spaces)
 5. Hard character split as a final fallback
 
-```ts
-import { RecursiveCharacterChunker } from "parseon";
-
-const chunker = new RecursiveCharacterChunker({
-  chunkSize: 1000,
-  overlap: 150
-});
-
-const chunks = chunker.chunk(parsedDocument);
-```
-
-The maximum size and overlap are measured in JavaScript UTF-16 code units, not model tokens. The splitter avoids splitting a surrogate pair, but it is not a tokenizer and does not guarantee token limits. Metadata is copied to each generated chunk.
-
-Custom separators can be supplied in priority order. The list must end with an empty string (`""`) to guarantee a hard-split fallback.
+Character chunk sizes are measured in JavaScript UTF-16 code units, not model tokens. Use `TokenAwareChunker` with the target model's tokenizer when token limits matter. Custom separators must end with an empty string fallback.
